@@ -1,0 +1,7 @@
+{
+  "slug": "phase-2",
+  "number": 2,
+  "title": "Pentest Web et API",
+  "description": "Semaines 9 à 16 — OWASP, injection, authentification, API et tests de surface d'attaque Web.",
+  "published": true
+}

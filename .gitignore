@@ -1,0 +1,11 @@
+# Dépendances Python locales
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Secrets — ne jamais committer
+.env
+.env.*
+*.pem
+*.key

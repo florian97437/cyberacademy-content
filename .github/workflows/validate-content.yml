@@ -1,0 +1,46 @@
+name: Valider les packs pédagogiques
+
+# Vérifie automatiquement la structure de tout pack ajouté ou modifié.
+# Échoue (et signale les erreurs) si un pack est invalide. Aucune publication
+# automatique : l'import dans CyberAcademy reste manuel, après validation.
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  validate:
+    name: Validation structurelle (format v1.1)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Configurer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installer jsonschema
+        run: pip install jsonschema
+
+      - name: Valider tous les packs
+        run: |
+          set -e
+          if [ -d packs ]; then
+            found=0
+            for d in packs/*/; do
+              if [ -f "$d/manifest.json" ]; then
+                echo "--- Validation de $d ---"
+                python3 content-schemas/validate.py "$d"
+                found=1
+              fi
+            done
+            if [ "$found" -eq 0 ]; then
+              echo "Aucun pack trouvé dans packs/ — rien à valider."
+            fi
+          else
+            echo "Aucun dossier packs/ — rien à valider."
+          fi

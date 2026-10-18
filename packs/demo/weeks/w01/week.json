@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "1.1",
+  "slug": "w01",
+  "number": 1,
+  "phase": "phase-1",
+  "title": "Méthodologie et cadre du pentest (DÉMO)",
+  "summary": "Semaine de démonstration : méthodologie, cadre légal et préparation de l'environnement de laboratoire.",
+  "durationEstimateMinutes": 600,
+  "objectives": [
+    "Comprendre les phases d'un test d'intrusion",
+    "Connaître le cadre légal et éthique",
+    "Préparer un environnement de laboratoire isolé"
+  ],
+  "prerequisites": [
+    "Bases de Linux (ligne de commande)",
+    "Notions de réseau TCP/IP"
+  ],
+  "successCriteria": [
+    "Obtenir au moins 80 % au quiz de fin de semaine",
+    "Compléter le TP de cartographie réseau"
+  ],
+  "externalResources": [
+    { "title": "OWASP Testing Guide", "url": "https://owasp.org/www-project-web-security-testing-guide/" },
+    { "title": "PTES — Penetration Testing Execution Standard", "url": "http://www.pentest-standard.org/" }
+  ],
+  "published": true,
+  "demo": true,
+  "lessons": [
+    { "slug": "w01-l01", "title": "Les phases d'un pentest", "order": 1, "durationMinutes": 90, "file": "lessons/w01-l01.md" },
+    { "slug": "w01-l02", "title": "Préparer son laboratoire", "order": 2, "durationMinutes": 120, "file": "lessons/w01-l02.md" }
+  ],
+  "labs": [
+    {
+      "slug": "w01-lab01",
+      "title": "TP : cartographier un réseau cible",
+      "order": 1,
+      "objective": "Identifier les hôtes et les services exposés d'un réseau de test isolé.",
+      "topology": "Kali Linux → réseau virtuel (VMnet) → cible Debian",
+      "vms": ["Kali Linux (attaquant)", "Debian (cible)"],
+      "hardware": "8 Go de RAM, 40 Go de disque libre",
+      "expectedResults": "Liste des hôtes actifs et des ports TCP/UDP ouverts.",
+      "troubleshooting": "Vérifier la connectivité entre les VM (ping), puis le mode du réseau virtuel (bridge/NAT/host-only).",
+      "proofs": "Captures d'écran des commandes et de leurs résultats.",
+      "validationCriteria": "Toutes les cibles identifiées et les ports ouverts listés avec leur service.",
+      "file": "labs/w01-lab01.md"
+    }
+  ],
+  "exercises": [
+    {
+      "slug": "w01-ex01",
+      "title": "Exercice : classer les phases d'un pentest",
+      "order": 1,
+      "lesson": "w01-l01",
+      "file": "exercises/w01-ex01.md"
+    }
+  ],
+  "quiz": {
+    "slug": "w01-quiz",
+    "title": "Quiz de fin de semaine 1 (DÉMO)",
+    "type": "WEEK_QUIZ",
+    "passThreshold": 80,
+    "questions": [
+      {
+        "key": "q-phases-premiere",
+        "type": "SINGLE",
+        "prompt": "Quelle est la première phase d'un test d'intrusion ?",
+        "explanation": "La reconnaissance (collecte d'informations) précède toutes les autres phases.",
+        "points": 1,
+        "options": [
+          { "label": "A", "text": "Exploitation", "isCorrect": false },
+          { "label": "B", "text": "Reconnaissance", "isCorrect": true },
+          { "label": "C", "text": "Post-exploitation", "isCorrect": false }
+        ]
+      },
+      {
+        "key": "q-scanners-ports",
+        "type": "MULTIPLE",
+        "prompt": "Parmi ces outils, lesquels sont des scanners de ports ?",
+        "explanation": "Nmap et Masscan sont des scanners de ports. Wireshark est un analyseur de paquets.",
+        "points": 2,
+        "options": [
+          { "label": "A", "text": "Nmap", "isCorrect": true },
+          { "label": "B", "text": "Wireshark", "isCorrect": false },
+          { "label": "C", "text": "Masscan", "isCorrect": true }
+        ]
+      },
+      {
+        "key": "q-autorisation-legale",
+        "type": "TRUE_FALSE",
+        "prompt": "Un pentest peut être réalisé sans autorisation écrite du propriétaire du système.",
+        "explanation": "Faux : une autorisation écrite (règles d'engagement) est indispensable pour un test légal.",
+        "points": 1,
+        "options": [
+          { "label": "A", "text": "Vrai", "isCorrect": false },
+          { "label": "B", "text": "Faux", "isCorrect": true }
+        ]
+      },
+      {
+        "key": "q-boitier-noire-blanche",
+        "type": "FREE_TEXT",
+        "prompt": "Expliquez en quelques phrases la différence entre un pentest « boîte noire » et « boîte blanche ».",
+        "explanation": "Boîte noire : aucune information préalable sur la cible. Boîte blanche : accès complet au code source et à l'architecture.",
+        "points": 5,
+        "rubric": "Identifier les deux notions et décrire le niveau d'information fourni dans chaque cas."
+      }
+    ]
+  }
+}

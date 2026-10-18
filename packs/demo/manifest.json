@@ -1,0 +1,8 @@
+{
+  "schemaVersion": "1.1",
+  "packId": "demo",
+  "title": "Pack de démonstration technique",
+  "description": "Contenu factice destiné uniquement à tester le rendu et le mécanisme d'import. Ne constitue en aucun cas un vrai cours de cybersécurité.",
+  "version": "1.1.0",
+  "demo": true
+}
