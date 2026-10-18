@@ -1,0 +1,8 @@
+{
+  "schemaVersion": "1.1",
+  "packId": "redteam-w01",
+  "title": "Semaine 1 — Méthodologie et laboratoire de pentest",
+  "description": "Premier module réel : règles d'engagement, isolation Proxmox, observation réseau, Nmap et rapport.",
+  "version": "1.0.0",
+  "demo": false
+}

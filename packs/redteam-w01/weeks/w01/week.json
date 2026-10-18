@@ -1,0 +1,358 @@
+{
+  "schemaVersion": "1.1",
+  "slug": "w01",
+  "number": 1,
+  "phase": "phase-1",
+  "title": "Méthodologie du pentest et premier laboratoire Proxmox",
+  "summary": "Définir une mission de test autorisé, créer un réseau VM strictement isolé, observer les services exposés et livrer un premier rapport professionnel.",
+  "durationEstimateMinutes": 750,
+  "objectives": [
+    "Définir les phases et livrables d'une mission de pentest",
+    "Établir des règles d'engagement et un périmètre vérifiable",
+    "Créer et valider un laboratoire Proxmox sans accès réseau externe",
+    "Comparer observations TCP, Nmap et état des services sur la cible",
+    "Rédiger un rapport séparant preuves, hypothèses et recommandations"
+  ],
+  "prerequisites": [
+    "Connaissances TCP/IP et Linux de niveau administrateur",
+    "Accès administrateur à un Proxmox de test et capacité de créer deux VM",
+    "Au moins 8 Go de RAM disponibles ; 12 Go recommandés"
+  ],
+  "successCriteria": [
+    "Laboratoire isolé et contrôlé ; toute fuite hors périmètre impose l'arrêt du TP",
+    "Trois scans Nmap sauvegardés avec date, cible et justification",
+    "Rapport de 3 à 5 pages avec au moins deux observations correctement qualifiées",
+    "Quiz théorique >= 80 % et grille pratique >= 5/10",
+    "Score total théorique + pratique >= 15/20"
+  ],
+  "externalResources": [
+    {
+      "title": "Nmap Reference Guide",
+      "url": "https://nmap.org/book/man.html"
+    },
+    {
+      "title": "Kali — Proxmox virtual machine",
+      "url": "https://www.kali.org/docs/virtualization/install-proxmox-guest-vm/"
+    },
+    {
+      "title": "OWASP Web Security Testing Guide",
+      "url": "https://owasp.org/www-project-web-security-testing-guide/"
+    },
+    {
+      "title": "ANSSI — Recommandations de sécurité",
+      "url": "https://cyber.gouv.fr/"
+    }
+  ],
+  "published": true,
+  "demo": false,
+  "lessons": [
+    {
+      "slug": "w01-l01",
+      "title": "Cadre professionnel et règles d'engagement",
+      "order": 1,
+      "durationMinutes": 85,
+      "file": "lessons/w01-l01.md"
+    },
+    {
+      "slug": "w01-l02",
+      "title": "Architecture du CyberLab sur Proxmox",
+      "order": 2,
+      "durationMinutes": 95,
+      "file": "lessons/w01-l02.md"
+    },
+    {
+      "slug": "w01-l03",
+      "title": "Observer TCP et effectuer une reconnaissance Nmap",
+      "order": 3,
+      "durationMinutes": 100,
+      "file": "lessons/w01-l03.md"
+    },
+    {
+      "slug": "w01-l04",
+      "title": "Transformer des résultats techniques en rapport d'audit",
+      "order": 4,
+      "durationMinutes": 70,
+      "file": "lessons/w01-l04.md"
+    }
+  ],
+  "labs": [
+    {
+      "slug": "w01-lab01",
+      "title": "Déployer un laboratoire Proxmox isolé",
+      "order": 1,
+      "objective": "Créer et tester deux VM sur un bridge sans port physique ni routage.",
+      "topology": "Kali 192.168.150.10/24 — vmbr10 — Ubuntu 192.168.150.20/24",
+      "vms": [
+        "Kali Linux (2 vCPU, 4 Go RAM)",
+        "Ubuntu Server (1–2 vCPU, 2 Go RAM)"
+      ],
+      "hardware": "Hôte Proxmox, 8–12 Go RAM disponibles, ~60 Go disque",
+      "expectedResults": "Communication uniquement entre les VM ; pas de route par défaut ; snapshots de référence.",
+      "troubleshooting": "Vérifier bridge ports, carte VirtIO, IP/interface et pare-feu local avant tout changement de routage.",
+      "proofs": "Captures ou sorties de ip addr, ip route, test de connectivité interne et vérifications d'isolation.",
+      "validationCriteria": "Toutes les vérifications d'isolation réussies ; aucune modification du bridge de gestion.",
+      "file": "labs/w01-lab01.md"
+    },
+    {
+      "slug": "w01-lab02",
+      "title": "Reconnaissance autorisée et rapport",
+      "order": 2,
+      "objective": "Énumérer les services autorisés et documenter les limites des résultats.",
+      "topology": "Kali — vmbr10 — Ubuntu cible",
+      "vms": [
+        "Kali Linux",
+        "Ubuntu Server : OpenSSH et Nginx optionnels"
+      ],
+      "hardware": "Deux VM en marche ; environnement isolé et snapshots disponibles.",
+      "expectedResults": "Fichiers Nmap, tableau des observations, recommandations raisonnables et rapport court.",
+      "troubleshooting": "Un port fermé n'est pas un échec ; vérifier l'état de ssh/nginx sur Ubuntu et ne pas supposer que ICMP est toujours autorisé.",
+      "proofs": "Trois sorties de scan datées, journal de commande, rapport Markdown.",
+      "validationCriteria": "Périmètre respecté, scans reproductibles, aucune vulnérabilité affirmée sans preuve.",
+      "file": "labs/w01-lab02.md"
+    }
+  ],
+  "exercises": [
+    {
+      "slug": "w01-ex01",
+      "title": "Rédiger des règles d'engagement",
+      "order": 1,
+      "lesson": "w01-l01",
+      "file": "exercises/w01-ex01.md"
+    },
+    {
+      "slug": "w01-ex02",
+      "title": "Interpréter des résultats Nmap",
+      "order": 2,
+      "lesson": "w01-l03",
+      "file": "exercises/w01-ex02.md"
+    }
+  ],
+  "quiz": {
+    "slug": "w01-quiz",
+    "title": "Évaluation théorique — semaine 1",
+    "type": "WEEK_QUIZ",
+    "passThreshold": 80,
+    "questions": [
+      {
+        "key": "q-scope",
+        "type": "SINGLE",
+        "prompt": "Quel élément précise explicitement les actifs autorisés pendant la mission ?",
+        "explanation": "Le périmètre des règles d'engagement liste les IP et systèmes autorisés.",
+        "options": [
+          {
+            "label": "A",
+            "text": "La liste complète des adresses privées RFC1918",
+            "isCorrect": false
+          },
+          {
+            "label": "B",
+            "text": "Les règles d'engagement signées",
+            "isCorrect": true
+          },
+          {
+            "label": "C",
+            "text": "La sortie du premier scan",
+            "isCorrect": false
+          }
+        ]
+      },
+      {
+        "key": "q-isolation",
+        "type": "SINGLE",
+        "prompt": "Dans le CyberLab de semaine 1, quelle configuration préserve le mieux l'isolation ?",
+        "explanation": "Un bridge sans port physique, sans NAT et sans routage vers d'autres réseaux évite la sortie du lab.",
+        "options": [
+          {
+            "label": "A",
+            "text": "Bridge avec la carte LAN de l'hôte",
+            "isCorrect": false
+          },
+          {
+            "label": "B",
+            "text": "Bridge isolé sans passerelle ni NAT",
+            "isCorrect": true
+          },
+          {
+            "label": "C",
+            "text": "VM reliées directement au Wi-Fi personnel",
+            "isCorrect": false
+          }
+        ]
+      },
+      {
+        "key": "q-service-version",
+        "type": "SINGLE",
+        "prompt": "À quoi sert l'option Nmap -sV ?",
+        "explanation": "Elle tente d'identifier les services et versions ; ces informations doivent ensuite être corroborées.",
+        "options": [
+          {
+            "label": "A",
+            "text": "À tenter l'identification des services/versions",
+            "isCorrect": true
+          },
+          {
+            "label": "B",
+            "text": "À corriger les vulnérabilités",
+            "isCorrect": false
+          },
+          {
+            "label": "C",
+            "text": "À ouvrir tous les ports",
+            "isCorrect": false
+          }
+        ]
+      },
+      {
+        "key": "q-filtered",
+        "type": "SINGLE",
+        "prompt": "Un port indiqué « filtered » signifie principalement…",
+        "explanation": "Le filtrage empêche Nmap de conclure sur l'état ouvert ou fermé du port.",
+        "options": [
+          {
+            "label": "A",
+            "text": "Que Nmap ne peut pas déterminer son état ouvert/fermé",
+            "isCorrect": true
+          },
+          {
+            "label": "B",
+            "text": "Que le service est vulnérable",
+            "isCorrect": false
+          },
+          {
+            "label": "C",
+            "text": "Que le serveur n'existe pas",
+            "isCorrect": false
+          }
+        ]
+      },
+      {
+        "key": "q-vulnerability",
+        "type": "TRUE_FALSE",
+        "prompt": "Une bannière de version ancienne constitue à elle seule une preuve d'exploitation possible.",
+        "explanation": "Faux : une bannière est un indice ; les correctifs rétroportés et la configuration peuvent changer l'évaluation.",
+        "options": [
+          {
+            "label": "A",
+            "text": "Vrai",
+            "isCorrect": false
+          },
+          {
+            "label": "B",
+            "text": "Faux",
+            "isCorrect": true
+          }
+        ]
+      },
+      {
+        "key": "q-evidence",
+        "type": "MULTIPLE",
+        "prompt": "Quels éléments rendent un constat de pentest vérifiable ?",
+        "explanation": "Date, cible, commande et résultat brut permettent un examen contradictoire ; un jugement sans preuve ne suffit pas.",
+        "options": [
+          {
+            "label": "A",
+            "text": "Date et cible du test",
+            "isCorrect": true
+          },
+          {
+            "label": "B",
+            "text": "Commande et résultat conservés",
+            "isCorrect": true
+          },
+          {
+            "label": "C",
+            "text": "Affirmation de criticité non argumentée",
+            "isCorrect": false
+          }
+        ]
+      },
+      {
+        "key": "q-stop",
+        "type": "SINGLE",
+        "prompt": "Que faut-il faire si une VM de test accède à un réseau hors périmètre ?",
+        "explanation": "Le test est suspendu jusqu'à correction de l'isolation et validation du périmètre.",
+        "options": [
+          {
+            "label": "A",
+            "text": "Continuer prudemment",
+            "isCorrect": false
+          },
+          {
+            "label": "B",
+            "text": "Arrêter le TP et corriger l'isolation",
+            "isCorrect": true
+          },
+          {
+            "label": "C",
+            "text": "Scanner cet autre réseau pour vérifier",
+            "isCorrect": false
+          }
+        ]
+      },
+      {
+        "key": "q-snapshot",
+        "type": "SINGLE",
+        "prompt": "Pourquoi effectuer un snapshot de référence avant les tests ?",
+        "explanation": "Le snapshot facilite un retour à un état connu et reproductible.",
+        "options": [
+          {
+            "label": "A",
+            "text": "Il garantit l'absence de failles",
+            "isCorrect": false
+          },
+          {
+            "label": "B",
+            "text": "Il facilite le retour à un état connu",
+            "isCorrect": true
+          },
+          {
+            "label": "C",
+            "text": "Il chiffre automatiquement la VM",
+            "isCorrect": false
+          }
+        ]
+      },
+      {
+        "key": "q-report",
+        "type": "MULTIPLE",
+        "prompt": "Quelles distinctions doivent figurer dans un bon rapport ?",
+        "explanation": "Une observation, une hypothèse et une vulnérabilité confirmée ne sont pas interchangeables.",
+        "options": [
+          {
+            "label": "A",
+            "text": "Fait observé versus hypothèse",
+            "isCorrect": true
+          },
+          {
+            "label": "B",
+            "text": "Risque potentiel versus vulnérabilité prouvée",
+            "isCorrect": true
+          },
+          {
+            "label": "C",
+            "text": "Tout port ouvert signifie faille critique",
+            "isCorrect": false
+          }
+        ]
+      },
+      {
+        "key": "q-rules",
+        "type": "TRUE_FALSE",
+        "prompt": "L'autorisation de scanner la VM 192.168.150.20 autorise automatiquement un scan du réseau de l'hôte Proxmox.",
+        "explanation": "Faux : l'autorisation est limitée au périmètre explicitement désigné.",
+        "options": [
+          {
+            "label": "A",
+            "text": "Vrai",
+            "isCorrect": false
+          },
+          {
+            "label": "B",
+            "text": "Faux",
+            "isCorrect": true
+          }
+        ]
+      }
+    ]
+  }
+}
