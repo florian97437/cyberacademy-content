@@ -1,0 +1,367 @@
+{
+  "schemaVersion": "1.1",
+  "slug": "w02",
+  "number": 2,
+  "phase": "phase-1",
+  "title": "Linux pour le pentest : permissions, processus, réseau et automatisation",
+  "summary": "Analyser un système Linux avec une approche d'auditeur : inventaire en lecture seule, droits, services, journaux, Bash fiable et rapports reproductibles.",
+  "durationEstimateMinutes": 750,
+  "objectives": [
+    "Interpréter les permissions, propriétaires, groupes et mécanismes sudo/SUID",
+    "Inventorier processus, sockets, services systemd et journaux d'une machine autorisée",
+    "Écrire un script Bash d'inventaire non destructif avec sorties horodatées",
+    "Différencier indice de faiblesse, mauvaise configuration et vulnérabilité démontrée",
+    "Rendre un rapport technique corrélé à des preuves"
+  ],
+  "prerequisites": [
+    "Semaine 1 : réseau de laboratoire isolé et règles d'engagement validés",
+    "Kali et Ubuntu accessibles via console ou SSH dans le réseau interne",
+    "Bases usuelles Linux et shell"
+  ],
+  "successCriteria": [
+    "Laboratoire de semaine 1 reste isolé : aucune carte de sortie ni passerelle",
+    "Script d'inventaire fonctionnel, non destructif et sans secret",
+    "Deux TP documentés avec preuves et limites",
+    "Quiz réussi à 80 % minimum",
+    "Exercice pratique évalué au moins à 5/10 et note globale à 15/20"
+  ],
+  "externalResources": [
+    {
+      "title": "GNU Bash Reference Manual",
+      "url": "https://www.gnu.org/software/bash/manual/"
+    },
+    {
+      "title": "Linux man-pages project",
+      "url": "https://man7.org/linux/man-pages/"
+    },
+    {
+      "title": "Ubuntu Server documentation",
+      "url": "https://documentation.ubuntu.com/server/"
+    },
+    {
+      "title": "OverTheWire Bandit",
+      "url": "https://overthewire.org/wargames/bandit/"
+    }
+  ],
+  "published": true,
+  "demo": false,
+  "lessons": [
+    {
+      "slug": "w02-l01",
+      "title": "Linux vu par un auditeur : preuves et shell",
+      "order": 1,
+      "durationMinutes": 90,
+      "file": "lessons/w02-l01.md"
+    },
+    {
+      "slug": "w02-l02",
+      "title": "Permissions, identités et contrôles d'accès",
+      "order": 2,
+      "durationMinutes": 100,
+      "file": "lessons/w02-l02.md"
+    },
+    {
+      "slug": "w02-l03",
+      "title": "Processus, services, sockets et journaux",
+      "order": 3,
+      "durationMinutes": 100,
+      "file": "lessons/w02-l03.md"
+    },
+    {
+      "slug": "w02-l04",
+      "title": "Bash : automatiser un inventaire sûr",
+      "order": 4,
+      "durationMinutes": 90,
+      "file": "lessons/w02-l04.md"
+    }
+  ],
+  "labs": [
+    {
+      "slug": "w02-lab01",
+      "title": "Audit local d'une machine Ubuntu",
+      "order": 1,
+      "objective": "Établir une cartographie en lecture seule des utilisateurs, permissions, services et sockets.",
+      "topology": "Console Ubuntu 192.168.150.20/24 sur vmbr10, sans accès externe",
+      "vms": [
+        "Ubuntu cible",
+        "Kali pour consulter les notes"
+      ],
+      "hardware": "Machines de la semaine 1 ; pas de VM supplémentaire",
+      "expectedResults": "Dossier de preuves horodatées, tableau de 8 constats et 3 contrôles à approfondir.",
+      "troubleshooting": "Si une commande exige sudo, documenter son refus puis utiliser une alternative non privilégiée.",
+      "proofs": "Sorties de commandes, date, tableau de constats et journal des limites.",
+      "validationCriteria": "Aucune altération système et aucun fichier secret collecté ; constats reproductibles.",
+      "file": "labs/w02-lab01.md"
+    },
+    {
+      "slug": "w02-lab02",
+      "title": "Créer un collecteur Bash non destructif",
+      "order": 2,
+      "objective": "Produire un inventaire système fiable, réexécutable et limité.",
+      "topology": "Exécution locale sur Ubuntu ; fichiers conservés hors du dépôt public",
+      "vms": [
+        "Ubuntu cible"
+      ],
+      "hardware": "~20 Mo d'espace pour sorties",
+      "expectedResults": "Script argumentable, sorties datées, contrôle d'erreur, note d'exécution.",
+      "troubleshooting": "Vérifier droits d'écriture, commandes disponibles et variables correctement citées.",
+      "proofs": "Script, exemple de sortie expurgé, code de retour, vérification avant/après.",
+      "validationCriteria": "Aucune commande intrusive ; script exécutable par utilisateur ordinaire ; aucun secret exposé.",
+      "file": "labs/w02-lab02.md"
+    }
+  ],
+  "exercises": [
+    {
+      "slug": "w02-ex01",
+      "title": "Décoder les permissions et droits sudo",
+      "order": 1,
+      "lesson": "w02-l02",
+      "file": "exercises/w02-ex01.md"
+    },
+    {
+      "slug": "w02-ex02",
+      "title": "Diagnostiquer un service inaccessible",
+      "order": 2,
+      "lesson": "w02-l03",
+      "file": "exercises/w02-ex02.md"
+    }
+  ],
+  "quiz": {
+    "slug": "w02-quiz",
+    "title": "Validation — Linux pour pentester",
+    "type": "WEEK_QUIZ",
+    "passThreshold": 80,
+    "questions": [
+      {
+        "key": "q-path",
+        "type": "SINGLE",
+        "prompt": "Quelle commande affiche le chemin de l'exécutable réellement trouvé en premier dans PATH ?",
+        "explanation": "La recherche de commande s'appuie sur PATH ; command -v est également adapté.",
+        "points": 1,
+        "options": [
+          {
+            "label": "A",
+            "text": "which ssh",
+            "isCorrect": true
+          },
+          {
+            "label": "B",
+            "text": "pwd",
+            "isCorrect": false
+          },
+          {
+            "label": "C",
+            "text": "ls -l /",
+            "isCorrect": false
+          }
+        ]
+      },
+      {
+        "key": "q-permissions",
+        "type": "SINGLE",
+        "prompt": "Que signifie le premier caractère d'une sortie ls -l égal à d ?",
+        "explanation": "d désigne un répertoire.",
+        "points": 1,
+        "options": [
+          {
+            "label": "A",
+            "text": "Dossier",
+            "isCorrect": true
+          },
+          {
+            "label": "B",
+            "text": "Fichier ordinaire",
+            "isCorrect": false
+          },
+          {
+            "label": "C",
+            "text": "Lien symbolique",
+            "isCorrect": false
+          }
+        ]
+      },
+      {
+        "key": "q-suid",
+        "type": "TRUE_FALSE",
+        "prompt": "Un exécutable avec le bit SUID est toujours une vulnérabilité.",
+        "explanation": "SUID est un mécanisme normal ; son risque dépend du binaire, de sa configuration et du contexte.",
+        "points": 1,
+        "options": [
+          {
+            "label": "A",
+            "text": "Vrai",
+            "isCorrect": false
+          },
+          {
+            "label": "B",
+            "text": "Faux",
+            "isCorrect": true
+          }
+        ]
+      },
+      {
+        "key": "q-sudo",
+        "type": "MULTIPLE",
+        "prompt": "Quelles commandes sont pertinentes pour inventorier les autorisations locales de son propre compte ?",
+        "explanation": "id expose UID/groupes ; sudo -l liste les droits sudo du compte courant.",
+        "points": 1,
+        "options": [
+          {
+            "label": "A",
+            "text": "id",
+            "isCorrect": true
+          },
+          {
+            "label": "B",
+            "text": "sudo -l",
+            "isCorrect": true
+          },
+          {
+            "label": "C",
+            "text": "rm -rf /",
+            "isCorrect": false
+          }
+        ]
+      },
+      {
+        "key": "q-listen",
+        "type": "SINGLE",
+        "prompt": "Quelle commande Linux permet de visualiser les sockets TCP en écoute ?",
+        "explanation": "ss -lnt liste les sockets TCP en écoute sans exiger de droits administrateur pour une vue sommaire.",
+        "points": 1,
+        "options": [
+          {
+            "label": "A",
+            "text": "ss -lnt",
+            "isCorrect": true
+          },
+          {
+            "label": "B",
+            "text": "du -sh /tmp",
+            "isCorrect": false
+          },
+          {
+            "label": "C",
+            "text": "whoami",
+            "isCorrect": false
+          }
+        ]
+      },
+      {
+        "key": "q-log",
+        "type": "SINGLE",
+        "prompt": "Pourquoi un horodatage et une version d'outil sont-ils utiles dans un audit ?",
+        "explanation": "Les métadonnées assurent traçabilité et reproduction.",
+        "points": 1,
+        "options": [
+          {
+            "label": "A",
+            "text": "Pour rendre les constats reproductibles",
+            "isCorrect": true
+          },
+          {
+            "label": "B",
+            "text": "Pour augmenter les privilèges",
+            "isCorrect": false
+          },
+          {
+            "label": "C",
+            "text": "Pour masquer les preuves",
+            "isCorrect": false
+          }
+        ]
+      },
+      {
+        "key": "q-process",
+        "type": "TRUE_FALSE",
+        "prompt": "Le résultat de ps aux prouve à lui seul que tous les services sont exposés sur le réseau.",
+        "explanation": "Processus et écoute réseau sont deux observations différentes.",
+        "points": 1,
+        "options": [
+          {
+            "label": "A",
+            "text": "Vrai",
+            "isCorrect": false
+          },
+          {
+            "label": "B",
+            "text": "Faux",
+            "isCorrect": true
+          }
+        ]
+      },
+      {
+        "key": "q-quote",
+        "type": "SINGLE",
+        "prompt": "Pourquoi utiliser des guillemets autour d'une variable shell contenant un chemin ?",
+        "explanation": "Les guillemets empêchent le découpage de mots et le globbing indésirable.",
+        "points": 1,
+        "options": [
+          {
+            "label": "A",
+            "text": "Pour éviter le découpage et l'expansion involontaires",
+            "isCorrect": true
+          },
+          {
+            "label": "B",
+            "text": "Pour rendre la commande administrateur",
+            "isCorrect": false
+          },
+          {
+            "label": "C",
+            "text": "Pour chiffrer la variable",
+            "isCorrect": false
+          }
+        ]
+      },
+      {
+        "key": "q-scope",
+        "type": "SINGLE",
+        "prompt": "Tu observes un autre hôte dans /etc/hosts : quelle action est autorisée ?",
+        "explanation": "Une cible ne rejoint pas le périmètre par simple découverte.",
+        "points": 1,
+        "options": [
+          {
+            "label": "A",
+            "text": "Le scanner immédiatement",
+            "isCorrect": false
+          },
+          {
+            "label": "B",
+            "text": "Le noter sans le scanner, puis vérifier le périmètre",
+            "isCorrect": true
+          },
+          {
+            "label": "C",
+            "text": "Essayer ses mots de passe",
+            "isCorrect": false
+          }
+        ]
+      },
+      {
+        "key": "q-command",
+        "type": "MULTIPLE",
+        "prompt": "Quelles pratiques renforcent la sûreté d'un script d'inventaire ?",
+        "explanation": "Lecture seule et traçabilité sont adaptées ; l'exécution aveugle de code externe est à éviter.",
+        "points": 1,
+        "options": [
+          {
+            "label": "A",
+            "text": "Limiter les commandes à la lecture",
+            "isCorrect": true
+          },
+          {
+            "label": "B",
+            "text": "Écrire les résultats dans un dossier réservé",
+            "isCorrect": true
+          },
+          {
+            "label": "C",
+            "text": "Exécuter des scripts téléchargés sans revue",
+            "isCorrect": false
+          }
+        ]
+      }
+    ]
+  }
+}
