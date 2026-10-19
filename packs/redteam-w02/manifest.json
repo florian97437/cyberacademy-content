@@ -1,0 +1,8 @@
+{
+  "schemaVersion": "1.1",
+  "packId": "redteam-w02",
+  "title": "Semaine 2 — Linux pour le pentest",
+  "description": "Cours, exercices et évaluations techniques Linux pour auditeur Red Team.",
+  "version": "1.0.0",
+  "demo": false
+}
